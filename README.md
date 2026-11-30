@@ -30,7 +30,3 @@ npm start
 ```
 
 The frontend runs at http://localhost:3000 and the API at http://localhost:8080.
-
-## Kubernetes secrets
-
-Copy the `deployments/*.env.example` files to corresponding `.env` files, replace the placeholder passwords, then apply the Kustomize configuration. The `.env` files are ignored by Git.
