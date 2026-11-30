@@ -8,9 +8,9 @@ import {
     EMAIL_MAX_LENGTH,
     PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, APP_NAME
 } from '../../constants';
-
-import { Form, Input, Button, notification } from 'antd';
-const FormItem = Form.Item;
+import Button from '../../common/ui/Button';
+import Input from '../../common/ui/Input';
+import { notification } from '../../common/NotificationCenter';
 
 class Signup extends Component {
     constructor(props) {
@@ -82,74 +82,87 @@ class Signup extends Component {
     }
 
     render() {
+        const validationMessage = field => {
+            if (field.validateStatus === 'validating') {
+                return <p className="mt-1 text-xs text-slate-400">Checking availability...</p>;
+            }
+            return field.errorMsg ? (
+                <p className="mt-1 text-xs text-rose-600" role="alert">{field.errorMsg}</p>
+            ) : null;
+        };
+
         return (
             <div className="signup-container">
                 <h1 className="page-title">Join OpinionHub</h1>
                 <p className="page-description">Create an account to ask, vote, and see every side of the story.</p>
                 <div className="signup-content">
-                    <Form onSubmit={this.handleSubmit} className="signup-form">
-                        <FormItem 
-                            label="Full Name"
-                            validateStatus={this.state.name.validateStatus}
-                            help={this.state.name.errorMsg}>
-                            <Input 
-                                size="large"
+                    <form onSubmit={this.handleSubmit} className="signup-form space-y-4">
+                        <label className="block">
+                            <span className="mb-1.5 block text-sm font-medium text-slate-600">Full Name</span>
+                            <Input
                                 name="name"
                                 autoComplete="off"
                                 placeholder="Your full name"
-                                value={this.state.name.value} 
-                                onChange={(event) => this.handleInputChange(event, this.validateName)} />    
-                        </FormItem>
-                        <FormItem label="Username"
-                            hasFeedback
-                            validateStatus={this.state.username.validateStatus}
-                            help={this.state.username.errorMsg}>
-                            <Input 
-                                size="large"
-                                name="username" 
+                                value={this.state.name.value}
+                                aria-invalid={this.state.name.validateStatus === 'error'}
+                                onChange={(event) => this.handleInputChange(event, this.validateName)}
+                            />
+                            {validationMessage(this.state.name)}
+                        </label>
+                        <label className="block">
+                            <span className="mb-1.5 block text-sm font-medium text-slate-600">Username</span>
+                            <Input
+                                name="username"
                                 autoComplete="off"
                                 placeholder="A unique username"
-                                value={this.state.username.value} 
+                                value={this.state.username.value}
+                                aria-invalid={this.state.username.validateStatus === 'error'}
                                 onBlur={this.validateUsernameAvailability}
-                                onChange={(event) => this.handleInputChange(event, this.validateUsername)} />    
-                        </FormItem>
-                        <FormItem 
-                            label="Email"
-                            hasFeedback
-                            validateStatus={this.state.email.validateStatus}
-                            help={this.state.email.errorMsg}>
-                            <Input 
-                                size="large"
-                                name="email" 
-                                type="email" 
+                                onChange={(event) => this.handleInputChange(event, this.validateUsername)}
+                            />
+                            {validationMessage(this.state.username)}
+                        </label>
+                        <label className="block">
+                            <span className="mb-1.5 block text-sm font-medium text-slate-600">Email</span>
+                            <Input
+                                name="email"
+                                type="email"
                                 autoComplete="off"
                                 placeholder="Your email"
-                                value={this.state.email.value} 
+                                value={this.state.email.value}
+                                aria-invalid={this.state.email.validateStatus === 'error'}
                                 onBlur={this.validateEmailAvailability}
-                                onChange={(event) => this.handleInputChange(event, this.validateEmail)} />    
-                        </FormItem>
-                        <FormItem 
-                            label="Password"
-                            validateStatus={this.state.password.validateStatus}
-                            help={this.state.password.errorMsg}>
-                            <Input 
-                                size="large"
-                                name="password" 
+                                onChange={(event) => this.handleInputChange(event, this.validateEmail)}
+                            />
+                            {validationMessage(this.state.email)}
+                        </label>
+                        <label className="block">
+                            <span className="mb-1.5 block text-sm font-medium text-slate-600">Password</span>
+                            <Input
+                                name="password"
                                 type="password"
                                 autoComplete="off"
-                                placeholder="A password between 6 to 20 characters" 
-                                value={this.state.password.value} 
-                                onChange={(event) => this.handleInputChange(event, this.validatePassword)} />    
-                        </FormItem>
-                        <FormItem>
-                            <Button type="primary" 
-                                htmlType="submit" 
-                                size="large" 
+                                placeholder="A password between 6 to 20 characters"
+                                value={this.state.password.value}
+                                aria-invalid={this.state.password.validateStatus === 'error'}
+                                onChange={(event) => this.handleInputChange(event, this.validatePassword)}
+                            />
+                            {validationMessage(this.state.password)}
+                        </label>
+                        <div>
+                            <Button
+                                type="submit"
+                                size="large"
                                 className="signup-form-button"
-                                disabled={this.isFormInvalid()}>Sign up</Button>
-                            Already registed? <Link to="/login">Login now!</Link>
-                        </FormItem>
-                    </Form>
+                                disabled={this.isFormInvalid()}
+                            >
+                                Sign up
+                            </Button>
+                            <p className="mt-4 text-center text-sm text-slate-500">
+                                Already registered? <Link className="font-semibold text-brand-700 hover:text-brand-800" to="/login">Login now!</Link>
+                            </p>
+                        </div>
+                    </form>
                 </div>
             </div>
         );

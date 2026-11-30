@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import './App.css';
 import {
   Route,
   withRouter,
@@ -18,9 +17,7 @@ import AppHeader from '../common/AppHeader';
 import NotFound from '../common/NotFound';
 import LoadingIndicator from '../common/LoadingIndicator';
 import PrivateRoute from '../common/PrivateRoute';
-
-import { Layout, notification } from 'antd';
-const { Content } = Layout;
+import NotificationCenter, { notification } from '../common/NotificationCenter';
 
 class App extends Component {
   constructor(props) {
@@ -34,11 +31,6 @@ class App extends Component {
     this.loadCurrentUser = this.loadCurrentUser.bind(this);
     this.handleLogin = this.handleLogin.bind(this);
 
-    notification.config({
-      placement: 'topRight',
-      top: 70,
-      duration: 3,
-    });    
   }
 
   loadCurrentUser() {
@@ -91,13 +83,13 @@ class App extends Component {
     }
     
     return (
-        <Layout className="app-container">
+        <div className="min-h-screen bg-slate-50">
           <AppHeader isAuthenticated={this.state.isAuthenticated} 
             currentUser={this.state.currentUser} 
             onLogout={this.handleLogout} />
 
-          <Content className="app-content">
-            <div className="container">
+          <main className="min-h-screen px-4 pb-14 pt-[76px]">
+            <div className="container mx-auto max-w-6xl">
               <Switch>      
                 <Route exact path="/" 
                   render={(props) => <PollList isAuthenticated={this.state.isAuthenticated} 
@@ -113,8 +105,9 @@ class App extends Component {
                 <Route component={NotFound}></Route>
               </Switch>
             </div>
-          </Content>
-        </Layout>
+          </main>
+          <NotificationCenter />
+        </div>
     );
   }
 }

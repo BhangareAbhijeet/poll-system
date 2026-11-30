@@ -29,4 +29,6 @@ npm install
 npm start
 ```
 
+Tailwind CSS is generated automatically. `npm start` watches Tailwind alongside the React development server, and `npm run build` generates the production stylesheet before building.
+
 The frontend runs at http://localhost:3000 and the API at http://localhost:8080.

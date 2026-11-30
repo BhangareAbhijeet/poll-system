@@ -1,67 +1,32 @@
 .new-poll-container {
   max-width: 600px;
+  margin: 0 auto;
+  padding-top: 42px;
 }
 
 .new-poll-content {
   padding: 28px;
-}
-
-.create-poll-form .ant-form-item {
-  margin-bottom: 16px;
-}
-
-.create-poll-form .ant-input {
-  padding: 11px 13px;
-}
-
-.create-poll-form textarea.ant-input {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.create-poll-form .ant-select-selection {
-  min-height: 38px;
-  padding: 3px 4px;
-}
-
-.create-poll-form .ant-select-selection__rendered {
-  line-height: 30px;
+  background: #fff;
+  border: 1px solid #e9ebf2;
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(34, 43, 74, 0.06);
 }
 
 .poll-form-row {
-  margin-bottom: 18px;
   color: #626985;
   font-size: 13px;
 }
 
-.dynamic-delete-button {
-  position: relative;
-  top: 4px;
-  color: #aaafbf;
-  font-size: 20px;
-  cursor: pointer;
-  transition: color 160ms ease;
+.create-poll-form-button {
+  width: 100%;
 }
 
-.dynamic-delete-button:hover {
-  color: #dd6378;
-}
+@media (max-width: 560px) {
+  .new-poll-container {
+    padding-top: 28px;
+  }
 
-.dynamic-delete-button[disabled] {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.optional-choice {
-  width: calc(100% - 35px);
-  margin-right: 8px;
-}
-
-.create-poll-form-button[disabled],
-.create-poll-form-button[disabled]:hover,
-.create-poll-form-button[disabled]:focus {
-  color: #fff;
-  background-color: #9f96e8;
-  border-color: #9f96e8;
-  opacity: 0.7;
+  .new-poll-content {
+    padding: 22px 18px;
+  }
 }

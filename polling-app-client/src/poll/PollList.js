@@ -3,7 +3,9 @@ import { getAllPolls, getUserCreatedPolls, getUserVotedPolls } from '../util/API
 import Poll from './Poll';
 import { castVote } from '../util/APIUtils';
 import LoadingIndicator  from '../common/LoadingIndicator';
-import { Button, Icon, notification } from 'antd';
+import Button from '../common/ui/Button';
+import Icon from '../common/ui/Icon';
+import { notification } from '../common/NotificationCenter';
 import { Link } from 'react-router-dom';
 import { APP_NAME, POLL_LIST_SIZE } from '../constants';
 import { withRouter } from 'react-router-dom';
@@ -166,9 +168,9 @@ class PollList extends Component {
                             <p>Ask what matters, hear different perspectives, and find out what people really think.</p>
                             <div className="hero-actions">
                                 <Link to={this.props.isAuthenticated ? '/poll/new' : '/signup'}>
-                                    <Button type="primary" size="large">
+                                    <span className="inline-flex items-center gap-2">
                                         <Icon type="plus" /> Create a poll
-                                    </Button>
+                                    </span>
                                 </Link>
                                 <span>Quick to ask. Better together.</span>
                             </div>
@@ -209,7 +211,7 @@ class PollList extends Component {
                 {
                     !this.state.isLoading && !this.state.last ? (
                         <div className="load-more-polls"> 
-                            <Button type="dashed" onClick={this.handleLoadMore} disabled={this.state.isLoading}>
+                            <Button variant="outline" onClick={this.handleLoadMore} disabled={this.state.isLoading}>
                                 <Icon type="plus" /> Load more
                             </Button>
                         </div>): null

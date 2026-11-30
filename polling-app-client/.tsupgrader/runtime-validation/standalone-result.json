@@ -1,0 +1,109 @@
+{
+  "planHash": "5e46db6b0200311ae9ed4c8b60b15e7231f6986e327caa64c890617f332d95f4",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-30T15:58:07.0160924Z",
+  "retryCount": 2,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 104853,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run polling-app-client@0.1.0 prebuild\r\nnpm notice run npm run tailwind:build\r\nnpm notice run polling-app-client@0.1.0 tailwind:build\r\nnpm notice run tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --minify\r\n\r\nRebuilding...\r\n\r\nDone in 874ms.\r\nnpm notice run polling-app-client@0.1.0 build\r\nnpm notice run react-app-rewired build\r\nCreating an optimized production build...\r\n(node:6684) [DEP0060] DeprecationWarning: The \u0060util._extend\u0060 API is deprecated. Please use Object.assign() instead.\r\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\r\nCompiled successfully.\r\n\r\nFile sizes after gzip:\r\n\r\n  59.37 KB  build\\static\\js\\main.94fe0683.js\r\n  6.22 KB   build\\static\\css\\main.0b273f7d.css\r\n\r\nThe project was built assuming it is hosted at the server root.\r\nYou can control this with the homepage field in your package.json.\r\nFor example, add this to build it for GitHub Pages:\r\n\r\n  \u0022homepage\u0022 : \u0022http://myname.github.io/myapp\u0022,\r\n\r\nThe build folder is ready to be deployed.\r\nYou may serve it with a static server:\r\n\r\n  yarn global add serve\r\n  serve -s build\r\n\r\nFind out more about deployment here:\r\n\r\n  http://bit.ly/2vY88Kr\r\n\r\n",
+        "durationMs": 25373
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run polling-app-client@0.1.0 pretest\r\nnpm notice run npm run tailwind:build\r\nnpm notice run polling-app-client@0.1.0 tailwind:build\r\nnpm notice run tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --minify\r\n\r\nRebuilding...\r\n\r\nDone in 625ms.\r\nnpm notice run polling-app-client@0.1.0 test\r\nnpm notice run react-app-rewired test --env=jsdom\r\n PASS  src\\user\\signup\\Signup.test.js\r\n PASS  src\\common\\ui\\Tabs.test.js\r\n\r\nTest Suites: 2 passed, 2 total\r\nTests:       2 passed, 2 total\r\nSnapshots:   0 total\r\nTime:        3.291s\r\nRan all test suites.\r\n",
+        "durationMs": 10440,
+        "testResults": {
+          "testFramework": "jest",
+          "runnerDetectedFrom": "output_banner",
+          "testsTotal": 2,
+          "testsPassed": 2,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-route-http-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\r\n    \u003Cmeta charset=\u0022utf-8\u0022\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width,initial-scale=1,minimum-scale=1\u0022\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#f6f7fb\u0022\u003E\r\n    \u003C!--\r\n      manifest.json provides metadata used when your web app is added to the\r\n      homescreen on Android. See https://developers.google.com/web/fundamentals/engage-and-retain/web-app-manifest/\r\n    --\u003E\r\n    \u003Clink rel=\u0022manifest\u0022 href=\u0022/manifest.json\u0022\u003E\r\n    \u003Clink rel=\u0022shortcut icon\u0022 href=\u0022/favicon.png\u0022\u003E\r\n    \u003C!--\r\n      Notice the use of  in the tags above.\r\n      It will be replaced with the URL of the \u0060public\u0060 folder during the build.\r\n      Only files inside the \u0060public\u0060 folder can be referenced from the HTML.\r\n\r\n      Unlike \u0022/favicon.ico\u0022 or \u0022favicon.ico\u0022, \u0022/favicon.ico\u0022 will\r\n      work correctly both with client-side routing and a non-root public URL.\r\n      Learn how to configure a non-root public URL by running \u0060npm run build\u0060.\r\n    --\u003E\r\n    \u003Ctitle\u003EOpinionHub | A little more perspective\u003C/title\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022Ask what matters, hear different perspectives, and find out what people really think on OpinionHub.\u0022\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cnoscript\u003E\r\n      You need to enable JavaScript to run this app.\r\n    \u003C/noscript\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003C!--\r\n      This HTML file is a template.\r\n      If you open it directly in the browser, you will see an empty page.\r\n\r\n      You can add webfonts, meta tags, or analytics to this file.\r\n      The build step will place the bundled scripts into the \u003Cbody\u003E tag.\r\n\r\n      To begin the development, run \u0060npm start\u0060 or \u0060yarn start\u0060.\r\n      To create a production bundle, use \u0060npm run build\u0060 or \u0060yarn build\u0060.\r\n    --\u003E\r\n  \u003Cscript type=\u0022text/javascript\u0022 src=\u0022/static/js/bundle.js\u0022\u003E\u003C/script\u003E\u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\nnpm notice run polling-app-client@0.1.0 prestart\r\nnpm notice run npm run tailwind:build\r\nnpm notice run polling-app-client@0.1.0 tailwind:build\r\nnpm notice run tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --minify\r\n",
+        "durationMs": 2067
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\bhang.ABHI\\Desktop\\Web_devlopment\\java\\spring-security-react-ant-design-polls-app\\polling-app-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\bhang.ABHI\\Desktop\\Web_devlopment\\java\\spring-security-react-ant-design-polls-app\\polling-app-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\bhang.ABHI\\Desktop\\Web_devlopment\\java\\spring-security-react-ant-design-polls-app\\polling-app-client",
+        "env": {
+          "CI": "true"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "home-route-http-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "start"
+        ],
+        "cwd": "C:\\Users\\bhang.ABHI\\Desktop\\Web_devlopment\\java\\spring-security-react-ant-design-polls-app\\polling-app-client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

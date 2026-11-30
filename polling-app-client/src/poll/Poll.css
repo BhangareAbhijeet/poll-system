@@ -32,7 +32,8 @@
 }
 
 .poll-choice-radio {
-  display: block;
+  display: flex;
+  align-items: center;
   max-width: 100%;
   padding: 8px 10px;
   overflow: hidden;
@@ -52,21 +53,9 @@
   border-color: #e2defe;
 }
 
-.poll-choice-radio .ant-radio {
-  top: 0;
-}
-
-.poll-choice-radio .ant-radio + * {
-  padding-right: 0;
-  padding-left: 9px;
-}
-
-.poll-choice-radio .ant-radio-checked .ant-radio-inner {
-  border-color: #5d4bd8;
-}
-
-.poll-choice-radio .ant-radio-inner::after {
-  background-color: #5d4bd8;
+.poll-choice-radio input {
+  margin: 0;
+  accent-color: #5d4bd8;
 }
 
 .vote-button {

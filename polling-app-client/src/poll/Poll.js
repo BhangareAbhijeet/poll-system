@@ -1,12 +1,12 @@
 import React, { Component } from 'react';
 import './Poll.css';
-import { Avatar, Icon } from 'antd';
 import { Link } from 'react-router-dom';
 import { getAvatarColor } from '../util/Colors';
 import { formatDateTime } from '../util/Helpers';
-
-import { Radio, Button } from 'antd';
-const RadioGroup = Radio.Group;
+import Avatar from '../common/ui/Avatar';
+import Button from '../common/ui/Button';
+import Icon from '../common/ui/Icon';
+import { Radio, RadioGroup } from '../common/ui/RadioGroup';
 
 class Poll extends Component {
     calculatePercentage = (choice) => {
@@ -70,7 +70,7 @@ class Poll extends Component {
             });                
         } else {
             this.props.poll.choices.forEach(choice => {
-                pollChoices.push(<Radio className="poll-choice-radio" key={choice.id} value={choice.id}>{choice.text}</Radio>)
+            pollChoices.push(<Radio className="poll-choice-radio" key={choice.id} value={choice.id}>{choice.text}</Radio>)
             })    
         }        
         return (

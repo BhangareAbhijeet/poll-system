@@ -3,21 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "antd": "^3.2.2",
     "react": "^16.5.2",
     "react-dom": "^16.5.2",
     "react-router-dom": "^4.3.1",
     "react-scripts": "1.1.5"
   },
   "scripts": {
-    "start": "react-app-rewired start",
+    "prestart": "npm run tailwind:build",
+    "start": "concurrently -k -n tailwind,react \"npm:tailwind:watch\" \"react-app-rewired start\"",
+    "prebuild": "npm run tailwind:build",
     "build": "react-app-rewired build",
+    "pretest": "npm run tailwind:build",
     "test": "react-app-rewired test --env=jsdom",
+    "tailwind:build": "tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --minify",
+    "tailwind:watch": "tailwindcss -i ./src/tailwind.css -o ./src/tailwind.generated.css --watch",
     "eject": "react-scripts eject"
   },
   "devDependencies": {
-    "babel-plugin-import": "^1.6.5",
-    "react-app-rewire-less": "^2.1.0",
-    "react-app-rewired": "^1.4.1"
+    "concurrently": "^7.6.0",
+    "react-app-rewired": "^1.4.1",
+    "tailwindcss": "^3.4.17"
   }
 }

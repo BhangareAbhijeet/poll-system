@@ -1,32 +1,29 @@
-.signup-form .ant-form-item {
-  margin-bottom: 16px;
+.signup-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding-top: 42px;
 }
 
-.signup-form .ant-form-item-label > label {
-  color: #555b76;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.signup-form input {
-  min-height: 42px;
+.signup-content {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e9ebf2;
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(34, 43, 74, 0.06);
 }
 
 .signup-form-button {
+  width: 100%;
+  min-height: 46px;
   margin: 4px 0 12px;
 }
 
-.signup-form-button[disabled],
-.signup-form-button[disabled]:hover,
-.signup-form-button[disabled]:focus {
-  color: #fff;
-  background-color: #9f96e8;
-  border-color: #9f96e8;
-  opacity: 0.7;
-}
+@media (max-width: 560px) {
+  .signup-container {
+    padding-top: 28px;
+  }
 
-.signup-form .ant-form-item:last-child {
-  margin-bottom: 0;
-  color: #858ba5;
-  font-size: 13px;
+  .signup-content {
+    padding: 22px 18px;
+  }
 }

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Spin, Icon } from 'antd';
 
 export default function LoadingIndicator(props) {
-    const antIcon = <Icon type="loading-3-quarters" style={{ fontSize: 30 }} spin />;
     return (
-        <Spin indicator={antIcon} style = {{display: 'block', textAlign: 'center', marginTop: 30}} />
+        <div className="flex justify-center py-8" role="status" aria-label="Loading">
+            <span className="h-8 w-8 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600" />
+        </div>
     );
 }

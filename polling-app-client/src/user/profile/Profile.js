@@ -1,15 +1,14 @@
 import React, { Component } from 'react';
 import PollList from '../../poll/PollList';
 import { getUserProfile } from '../../util/APIUtils';
-import { Avatar, Tabs } from 'antd';
 import { getAvatarColor } from '../../util/Colors';
 import { formatDate } from '../../util/Helpers';
 import LoadingIndicator  from '../../common/LoadingIndicator';
 import './Profile.css';
 import NotFound from '../../common/NotFound';
 import ServerError from '../../common/ServerError';
-
-const TabPane = Tabs.TabPane;
+import Avatar from '../../common/ui/Avatar';
+import Tabs from '../../common/ui/Tabs';
 
 class Profile extends Component {
     constructor(props) {
@@ -71,10 +70,6 @@ class Profile extends Component {
             return <ServerError />;
         }
 
-        const tabBarStyle = {
-            textAlign: 'center'
-        };
-
         return (
             <div className="profile">
                 { 
@@ -82,7 +77,7 @@ class Profile extends Component {
                         <div className="user-profile">
                             <div className="user-details">
                                 <div className="user-avatar">
-                                    <Avatar className="user-avatar-circle" style={{ backgroundColor: getAvatarColor(this.state.user.name)}}>
+                                    <Avatar className="user-avatar-circle" backgroundColor={getAvatarColor(this.state.user.name)}>
                                         {this.state.user.name[0].toUpperCase()}
                                     </Avatar>
                                 </div>
@@ -95,18 +90,21 @@ class Profile extends Component {
                                 </div>
                             </div>
                             <div className="user-poll-details">    
-                                <Tabs defaultActiveKey="1" 
-                                    animated={false}
-                                    tabBarStyle={tabBarStyle}
-                                    size="large"
-                                    className="profile-tabs">
-                                    <TabPane tab={`${this.state.user.pollCount} Polls`} key="1">
-                                        <PollList username={this.props.match.params.username} type="USER_CREATED_POLLS" />
-                                    </TabPane>
-                                    <TabPane tab={`${this.state.user.voteCount} Votes`}  key="2">
-                                        <PollList username={this.props.match.params.username} type="USER_VOTED_POLLS" />
-                                    </TabPane>
-                                </Tabs>
+                                <Tabs
+                                    defaultActiveKey="1"
+                                    tabs={[
+                                        {
+                                            key: '1',
+                                            label: `${this.state.user.pollCount} Polls`,
+                                            content: <PollList username={this.props.match.params.username} type="USER_CREATED_POLLS" />
+                                        },
+                                        {
+                                            key: '2',
+                                            label: `${this.state.user.voteCount} Votes`,
+                                            content: <PollList username={this.props.match.params.username} type="USER_VOTED_POLLS" />
+                                        }
+                                    ]}
+                                />
                             </div>  
                         </div>  
                     ): null               

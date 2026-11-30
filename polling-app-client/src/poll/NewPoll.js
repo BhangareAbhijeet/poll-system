@@ -1,11 +1,13 @@
 import React, { Component } from 'react';
 import { createPoll } from '../util/APIUtils';
 import { APP_NAME, MAX_CHOICES, POLL_QUESTION_MAX_LENGTH, POLL_CHOICE_MAX_LENGTH } from '../constants';
-import './NewPoll.css';  
-import { Form, Input, Button, Icon, Select, Col, notification } from 'antd';
-const Option = Select.Option;
-const FormItem = Form.Item;
-const { TextArea } = Input
+import './NewPoll.css';
+import Button from '../common/ui/Button';
+import Icon from '../common/ui/Icon';
+import Input from '../common/ui/Input';
+import Select from '../common/ui/Select';
+import Textarea from '../common/ui/Textarea';
+import { notification } from '../common/NotificationCenter';
 
 class NewPoll extends Component {
     constructor(props) {
@@ -176,66 +178,62 @@ class NewPoll extends Component {
                 <h1 className="page-title">Create a poll</h1>
                 <p className="page-description">Put a good question out there and see what the community thinks.</p>
                 <div className="new-poll-content">
-                    <Form onSubmit={this.handleSubmit} className="create-poll-form">
-                        <FormItem validateStatus={this.state.question.validateStatus}
-                            help={this.state.question.errorMsg} className="poll-form-row">
-                        <TextArea 
-                            placeholder="Enter your question"
-                            style = {{ fontSize: '16px' }} 
-                            autosize={{ minRows: 3, maxRows: 6 }} 
-                            name = "question"
-                            value = {this.state.question.text}
-                            onChange = {this.handleQuestionChange} />
-                        </FormItem>
+                    <form onSubmit={this.handleSubmit} className="create-poll-form space-y-4">
+                        <div className="poll-form-row">
+                            <label htmlFor="question" className="mb-1.5 block text-sm font-medium text-slate-600">Your question</label>
+                            <Textarea
+                                id="question"
+                                placeholder="Enter your question"
+                                rows={4}
+                                name="question"
+                                value={this.state.question.text}
+                                aria-invalid={this.state.question.validateStatus === 'error'}
+                                onChange={this.handleQuestionChange}
+                            />
+                            {this.state.question.errorMsg ? (
+                                <p className="mt-1 text-xs text-rose-600" role="alert">{this.state.question.errorMsg}</p>
+                            ) : null}
+                        </div>
                         {choiceViews}
-                        <FormItem className="poll-form-row">
-                            <Button type="dashed" onClick={this.addChoice} disabled={this.state.choices.length === MAX_CHOICES}>
+                        <div className="poll-form-row">
+                            <Button type="button" variant="outline" onClick={this.addChoice} disabled={this.state.choices.length === MAX_CHOICES}>
                                 <Icon type="plus" /> Add a choice
                             </Button>
-                        </FormItem>
-                        <FormItem className="poll-form-row">
-                            <Col xs={24} sm={4}>
-                                Poll length: 
-                            </Col>
-                            <Col xs={24} sm={20}>    
-                                <span style = {{ marginRight: '18px' }}>
-                                    <Select 
-                                        name="days"
-                                        defaultValue="1" 
-                                        onChange={this.handlePollDaysChange}
-                                        value={this.state.pollLength.days}
-                                        style={{ width: 60 }} >
-                                        {
-                                            Array.from(Array(8).keys()).map(i => 
-                                                <Option key={i}>{i}</Option>                                        
-                                            )
-                                        }
-                                    </Select> &nbsp;Days
-                                </span>
-                                <span>
-                                    <Select 
-                                        name="hours"
-                                        defaultValue="0" 
-                                        onChange={this.handlePollHoursChange}
-                                        value={this.state.pollLength.hours}
-                                        style={{ width: 60 }} >
-                                        {
-                                            Array.from(Array(24).keys()).map(i => 
-                                                <Option key={i}>{i}</Option>                                        
-                                            )
-                                        }
-                                    </Select> &nbsp;Hours
-                                </span>
-                            </Col>
-                        </FormItem>
-                        <FormItem className="poll-form-row">
-                            <Button type="primary" 
-                                htmlType="submit" 
-                                size="large" 
+                        </div>
+                        <div className="poll-form-row grid gap-4 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+                            <span className="text-sm font-medium text-slate-600">Poll length</span>
+                            <label className="flex items-center gap-2 text-sm text-slate-600">
+                                <Select
+                                    name="days"
+                                    value={this.state.pollLength.days}
+                                    onChange={event => this.handlePollDaysChange(Number(event.target.value))}
+                                >
+                                    {Array.from(Array(8).keys()).map(i => <option key={i} value={i}>{i}</option>)}
+                                </Select>
+                                Days
+                            </label>
+                            <label className="flex items-center gap-2 text-sm text-slate-600">
+                                <Select
+                                    name="hours"
+                                    value={this.state.pollLength.hours}
+                                    onChange={event => this.handlePollHoursChange(Number(event.target.value))}
+                                >
+                                    {Array.from(Array(24).keys()).map(i => <option key={i} value={i}>{i}</option>)}
+                                </Select>
+                                Hours
+                            </label>
+                        </div>
+                        <div className="poll-form-row">
+                            <Button
+                                type="submit"
+                                size="large"
                                 disabled={this.isFormInvalid()}
-                                className="create-poll-form-button">Create Poll</Button>
-                        </FormItem>
-                    </Form>
+                                className="create-poll-form-button"
+                            >
+                                Create Poll
+                            </Button>
+                        </div>
+                    </form>
                 </div>    
             </div>
         );
@@ -244,25 +242,33 @@ class NewPoll extends Component {
 
 function PollChoice(props) {
     return (
-        <FormItem validateStatus={props.choice.validateStatus}
-        help={props.choice.errorMsg} className="poll-form-row">
-            <Input 
-                placeholder = {'Choice ' + (props.choiceNumber + 1)}
-                size="large"
-                value={props.choice.text} 
-                className={ props.choiceNumber > 1 ? "optional-choice": null}
-                onChange={(event) => props.handleChoiceChange(event, props.choiceNumber)} />
-
-            {
-                props.choiceNumber > 1 ? (
-                <Icon
-                    className="dynamic-delete-button"
-                    type="close"
-                    disabled={props.choiceNumber <= 1}
-                    onClick={() => props.removeChoice(props.choiceNumber)}
-                /> ): null
-            }    
-        </FormItem>
+        <div className="poll-form-row">
+            <label className="mb-1.5 block text-sm font-medium text-slate-600" htmlFor={`choice-${props.choiceNumber}`}>
+                Choice {props.choiceNumber + 1}
+            </label>
+            <div className="flex items-center gap-2">
+                <Input
+                    id={`choice-${props.choiceNumber}`}
+                    placeholder={`Choice ${props.choiceNumber + 1}`}
+                    value={props.choice.text}
+                    aria-invalid={props.choice.validateStatus === 'error'}
+                    onChange={(event) => props.handleChoiceChange(event, props.choiceNumber)}
+                />
+                {props.choiceNumber > 1 ? (
+                    <button
+                        type="button"
+                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                        aria-label={`Remove choice ${props.choiceNumber + 1}`}
+                        onClick={() => props.removeChoice(props.choiceNumber)}
+                    >
+                        <Icon type="close" />
+                    </button>
+                ) : null}
+            </div>
+            {props.choice.errorMsg ? (
+                <p className="mt-1 text-xs text-rose-600" role="alert">{props.choice.errorMsg}</p>
+            ) : null}
+        </div>
     );
 }
 
