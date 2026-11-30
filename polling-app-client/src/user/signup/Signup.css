@@ -1,0 +1,32 @@
+.signup-form .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.signup-form .ant-form-item-label > label {
+  color: #555b76;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.signup-form input {
+  min-height: 42px;
+}
+
+.signup-form-button {
+  margin: 4px 0 12px;
+}
+
+.signup-form-button[disabled],
+.signup-form-button[disabled]:hover,
+.signup-form-button[disabled]:focus {
+  color: #fff;
+  background-color: #9f96e8;
+  border-color: #9f96e8;
+  opacity: 0.7;
+}
+
+.signup-form .ant-form-item:last-child {
+  margin-bottom: 0;
+  color: #858ba5;
+  font-size: 13px;
+}

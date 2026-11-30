@@ -1,0 +1,60 @@
+.login-container,
+.signup-container,
+.new-poll-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding-top: 42px;
+}
+
+.login-content,
+.signup-content,
+.new-poll-content {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e9ebf2;
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(34, 43, 74, 0.06);
+}
+
+.login-form .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.login-form .ant-input {
+  min-height: 46px;
+}
+
+.login-form .ant-input-prefix {
+  color: #a0a5b7;
+}
+
+.login-form-button,
+.signup-form-button,
+.create-poll-form-button {
+  width: 100%;
+  min-height: 46px;
+}
+
+.login-form .ant-form-item:last-child {
+  margin-bottom: 0;
+  color: #858ba5;
+  font-size: 13px;
+}
+
+.login-form .ant-form-item:last-child .ant-btn {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 560px) {
+  .login-container,
+  .signup-container,
+  .new-poll-container {
+    padding-top: 28px;
+  }
+
+  .login-content,
+  .signup-content,
+  .new-poll-content {
+    padding: 22px 18px;
+  }
+}

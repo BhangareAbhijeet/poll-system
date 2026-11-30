@@ -1,0 +1,15 @@
+{
+  "short_name": "OpinionHub",
+  "name": "OpinionHub - A little more perspective",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#f6f7fb",
+  "background_color": "#f6f7fb"
+}
