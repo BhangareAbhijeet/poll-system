@@ -1,0 +1,14 @@
+[build]
+  base = "polling-app-client"
+  command = "npm install --no-audit --no-fund && CI=false npm run build"
+  publish = "build"
+
+[build.environment]
+  # react-scripts 1.x (webpack 3) is not compatible with modern Node/OpenSSL
+  NODE_VERSION = "16"
+
+# Single-page app: send all routes to index.html so React Router handles them
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
